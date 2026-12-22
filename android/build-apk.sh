@@ -7,7 +7,7 @@ BT_DIR="$SDK_DIR/build-tools/35.0.0"
 PLATFORM_JAR="$SDK_DIR/platforms/android-35/android.jar"
 ANDROID_DIR="$PROJECT_DIR/android"
 BUILD_DIR="$ANDROID_DIR/build"
-OUT_APK="$PROJECT_DIR/RadAtlasCN-v1.0.apk"
+OUT_APK="$PROJECT_DIR/RadAtlasCN-v2.0.apk"
 
 echo "[1/7] Building web bundle (Vite)..."
 cd "$PROJECT_DIR"

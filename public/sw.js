@@ -1,4 +1,4 @@
-const CACHE_NAME = 'radatlas-cn-v2';
+const CACHE_NAME = 'radatlas-cn-v3';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -33,8 +33,8 @@ export const SignsView: React.FC<Props> = ({ highlightedSignId, onOpenCase }) =>
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div className="page-header" style={{ marginBottom: 4 }}>
-        <h1 className="page-title">经典影像征象词典</h1>
-        <p className="page-desc">收录 18 个高频必考与 2024–2026 新增特征性征象（如 CVS、PRL、非典型肺囊肿、喙征、双线征）</p>
+        <h1 className="page-title">经典影像征象词典 ({IMAGING_SIGNS.length})</h1>
+        <p className="page-desc">收录高频必考、危急值核心征象及 2024–2026 新增标志物（CVS、PRL、非典型肺囊肿、漩涡征、门静脉积气等）</p>
       </div>
 
       <input

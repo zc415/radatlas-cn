@@ -1,6 +1,9 @@
 import type { ClinicalCase } from '../types';
+import { EXTENDED_CASES_A } from './casesExtendedA';
+import { EXTENDED_CASES_B } from './casesExtendedB';
+import { EXTENDED_CASES_C } from './casesExtendedC';
 
-export const CLINICAL_CASES: ClinicalCase[] = [
+const BASE_CASES: ClinicalCase[] = [
   {
     id: 'case-cns-stroke',
     code: 'CNS-01',
@@ -1003,4 +1006,11 @@ CAD-RADS 2.0 分级：4A / P3 / HRP（左前降支重度狭窄，重度斑块负
       explanation: '成人正常颅底斜坡富含黄骨髓，在**非压脂平扫 T1WI** 上呈均匀高亮白色；肿瘤骨髓浸润立即呈明显低信号替代，是最敏感的“雷达”！',
     },
   },
+];
+
+export const CLINICAL_CASES: ClinicalCase[] = [
+  ...BASE_CASES,
+  ...EXTENDED_CASES_A,
+  ...EXTENDED_CASES_B,
+  ...EXTENDED_CASES_C,
 ];

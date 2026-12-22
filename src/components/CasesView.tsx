@@ -24,6 +24,7 @@ interface Props {
   activeCaseId: string | null;
   onSelectCase: (id: string | null) => void;
   onJumpSign: (signId: string) => void;
+  onJumpCritical: (criticalId: string) => void;
   onStartQuiz: (caseItem: ClinicalCase) => void;
   bookmarks: string[];
   onToggleBookmark: (id: string) => void;
@@ -40,6 +41,7 @@ export const CasesView: React.FC<Props> = ({
   activeCaseId,
   onSelectCase,
   onJumpSign,
+  onJumpCritical,
   onStartQuiz,
   bookmarks,
   onToggleBookmark,
@@ -49,6 +51,7 @@ export const CasesView: React.FC<Props> = ({
   onMarkStudied,
 }) => {
   const [sysFilter, setSysFilter] = useState<'all' | SystemId>('all');
+  const [onlyEmergency, setOnlyEmergency] = useState(false);
   const [levelMode, setLevelMode] = useState<'beginner' | 'senior'>('beginner');
   const [selectedHs, setSelectedHs] = useState<AnatomyHotspot | null>(null);
   const [copied, setCopied] = useState(false);
@@ -60,8 +63,12 @@ export const CasesView: React.FC<Props> = ({
 
   const filteredCases = useMemo(
     () =>
-      CLINICAL_CASES.filter((c) => (sysFilter === 'all' ? true : c.system === sysFilter)),
-    [sysFilter]
+      CLINICAL_CASES.filter((c) => {
+        if (onlyEmergency && !c.isEmergency) return false;
+        if (sysFilter !== 'all' && c.system !== sysFilter) return false;
+        return true;
+      }),
+    [sysFilter, onlyEmergency]
   );
 
   const handleCopyReport = async (text: string) => {
@@ -125,6 +132,15 @@ export const CasesView: React.FC<Props> = ({
           </div>
           <h1 className="page-title">{activeCase.title}</h1>
           <p className="page-desc">{activeCase.subtitle} · 依据：{activeCase.guidelineVersion}</p>
+          {activeCase.linkedCriticalId && (
+            <button
+              className="btn-danger"
+              style={{ alignSelf: 'flex-start', marginTop: 6, height: 30, fontSize: 11.5 }}
+              onClick={() => onJumpCritical(activeCase.linkedCriticalId!)}
+            >
+              查看危急值上报阈值与电话直报话术 <ChevronRight size={13} />
+            </button>
+          )}
         </div>
 
         <div className="viewer-workspace">
@@ -317,13 +333,19 @@ export const CasesView: React.FC<Props> = ({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div className="page-header" style={{ marginBottom: 4 }}>
-        <h1 className="page-title">经典临床病例库</h1>
+        <h1 className="page-title">经典与危急值病例库 ({CLINICAL_CASES.length} 例)</h1>
         <p className="page-desc">特征明确 · 最新 2024–2026 指南对齐 · 双轨教学 + 一键复制结构化报告模板</p>
       </div>
 
       <div className="chip-strip">
+        <button
+          className={`chip ${onlyEmergency ? 'danger-active' : ''}`}
+          onClick={() => setOnlyEmergency((v) => !v)}
+        >
+          <AlertTriangle size={12} /> 仅看危急值 ({CLINICAL_CASES.filter((c) => c.isEmergency).length})
+        </button>
         <button className={`chip ${sysFilter === 'all' ? 'active' : ''}`} onClick={() => setSysFilter('all')}>
-          全部病例 ({CLINICAL_CASES.length})
+          全部系统
         </button>
         {SYSTEM_LIST.map((s) => (
           <button

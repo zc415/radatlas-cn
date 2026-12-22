@@ -9,7 +9,14 @@ export type SystemId =
   | 'msk'
   | 'vascular';
 
-export type HotspotCategory = 'parenchyma' | 'vessel' | 'bone' | 'nerve' | 'airway' | 'lesion';
+export type HotspotCategory =
+  | 'parenchyma'
+  | 'vessel'
+  | 'bone'
+  | 'nerve'
+  | 'airway'
+  | 'lesion'
+  | 'segment';
 
 export type SchematicId =
   | 'spine_lumbar_mri'
@@ -33,6 +40,7 @@ export interface AnatomyHotspot {
   id: string;
   label: string;
   en: string;
+  segmentCode?: string;
   x: number; // percentage 0-100
   y: number; // percentage 0-100
   category: HotspotCategory;
@@ -53,7 +61,7 @@ export interface AtlasPlate {
   sequenceOrWindow: string;
   level: string;
   media: MediaSource;
-  defaultWL: { window: number; level: number }; // normalized 0-100 simulation
+  defaultWL: { window: number; level: number };
   orientation: { top: string; bottom: string; left: string; right: string };
   metaLines: { tl: string; tr: string; bl: string; br: string };
   summary: string;
@@ -62,6 +70,26 @@ export interface AtlasPlate {
   hotspots: AnatomyHotspot[];
   relatedCaseIds?: string[];
   recommendedPresets?: string[];
+}
+
+export interface SegmentEntry {
+  code: string;
+  name: string;
+  en: string;
+  boundaries: string;
+  branchesOrTerritory: string;
+  clinicalSignificance: string;
+}
+
+export interface SegmentSystem {
+  id: string;
+  title: string;
+  standard: string;
+  category: 'vascular' | 'organ' | 'lymph';
+  modality: Modality;
+  summary: string;
+  mnemonic?: string;
+  segments: SegmentEntry[];
 }
 
 export interface DifferentialItem {
@@ -80,6 +108,7 @@ export interface ClinicalCase {
   secondaryModalities?: Modality[];
   difficulty: '基础入门' | '住院医师' | '主治进阶';
   isEmergency?: boolean;
+  criticalLevel?: '一级' | '二级';
   guidelineTag: string;
   guidelineVersion: string;
   patientInfo: string;
@@ -107,12 +136,32 @@ export interface ClinicalCase {
   reportTemplate: string;
   differentials: DifferentialItem[];
   linkedSignIds: string[];
+  linkedCriticalId?: string;
   quizQuestion: {
     stem: string;
     options: string[];
     answerIndex: number;
     explanation: string;
   };
+}
+
+export interface CriticalValueItem {
+  id: string;
+  code: string;
+  name: string;
+  system: SystemId;
+  level: '一级·极危' | '二级·紧急';
+  reportLimit: string;
+  modalities: Modality[];
+  threshold: string;
+  keyFindings: string[];
+  mustReportChecklist: string[];
+  phoneScript: string;
+  pitfalls: string;
+  immediateAction: string;
+  guidelineRef: string;
+  linkedCaseId?: string;
+  linkedSignId?: string;
 }
 
 export interface ImagingSign {
