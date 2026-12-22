@@ -1,0 +1,20 @@
+{
+  "name": "影界 · 全身医学影像解剖图谱与病例",
+  "short_name": "影界影像",
+  "description": "面向影像科医师与初学者的全身解剖图谱、典型病例、经典征象与最新国际指南速查工具（X线/CT/CTA/MRI）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080B10",
+  "theme_color": "#080B10",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
